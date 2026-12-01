@@ -4,11 +4,10 @@
 This project analyzes a real-world UK-based e-commerce dataset of 541,909 transactions using SQL to uncover revenue trends, customer retention patterns, and purchasing behavior. Data was imported into PostgreSQL, cleaned through a multi-step pipeline, and segmented using RFM (Recency, Frequency, Monetary) analysis across five business scenarios. Results are visualized through an interactive Tableau Public dashboard.
 
 ## 📊 Business Objective
-To segment customers for targeted marketing by identifying:
- * Champions & Loyal Customers
- * New Customers & Potential Loyalists
- * At Risk, Lost & Big Spenders at Risk
- * And 7 other behavioural segments 
+* Why did revenue drop from June to July 2011, and was it broad or product-specific?
+* Which products drive returns, and how big is the refund problem?
+* How much of the business depends on returning customers vs first-time buyers?
+* What share of customers come back, and who should retention efforts target?
 
 ## 🧱 Dataset Summary
 **Source**: UCI Machine Learning Repository E-Commerce UK Dataset
@@ -45,29 +44,7 @@ To segment customers for targeted marketing by identifying:
 * Top countries by order count
 * Cancellation volume and patterns
 
-## Key Findings
-### 1. June → July revenue dip
-* Net revenue fell 9.4% (£640.6K → £580.2K)
-* Orders fell 5.0% (1,390 → 1,321) and customers 4.4% (990 → 946)
-* Average order value fell 4.7% (£470 → £448): fewer orders and smaller baskets
-* 625 June customers didn't buy in July; only 174 of them returned in August
-* Revenue is concentrated: the top 50 products (2% of the range) made 29% of July revenue
-* August recovered to £612.6K, which points to a one-month dip rather than a sustained decline
-### 2. Returns
-* 2,950 cancelled invoices (7,494 lines) totalling £280K in refunds, a 3.7% return rate on gross sales
-* One order dominates: a single customer bought and cancelled 74,215 Medium Ceramic Top Storage Jars on the same day (£77K). Excluding it, the return rate is 2.7%
-* Other high-return products: Regency Cakestand 3 Tier, Fairy Cake Flannel, White Hanging Heart T-Light Holder
-  
-### 3. New vs returning customers
-* Returning customers generate 75% of revenue (£5.75M of £7.66M gross)
-* Returning customers also spend more per order: £484 vs £438 AOV (+11%)
-* Returning buyers place ~4.7 orders each in the period
-  
-### 4. Repeat purchase rate
-* 61% of customers (2,542 of 4,168) bought on 2+ separate days
-* 1,626 customers (39%) bought only once: the largest retention opportunity
-
-### 5. RFM Segmentation
+### 3. RFM Segmentation
 
 #### RFM Base Metrics
 * **Recency** — Days since last purchase (from max date in dataset)
@@ -101,31 +78,54 @@ To segment customers for targeted marketing by identifying:
 | Lost                 | R = 1, F ≤ 2, M ≤ 2              |
 | Others               | Everything else                   |
 
-## 📌 Sample RFM Output
-| CustomerID | Recency | Frequency | Monetary   | RFM Score | Segment              |
-|------------|---------|-----------|------------|-----------|----------------------|
-| 12347      | 30      | 5         | 3,373.39   | 435       | Loyal Customers      |
-| 12348      | 66      | 3         | 784.44     | 322       | Cooling Down         |
-| 12349      | 9       | 1         | 1,457.55   | 513       | New Customers        |
-| 12350      | 301     | 1         | 294.40     | 111       | Lost                 |
-| 12354      | 223     | 1         | 1,079.40   | 113       | Big Spenders at Risk |
 
+## Key Findings
+### 1. June → July revenue dip
+* Net revenue fell 9.4% (£640.6K → £580.2K)
+* Orders fell 5.0% (1,390 → 1,321) and customers 4.4% (990 → 946)
+* Average order value fell 4.7% (£470 → £448): fewer orders and smaller baskets
+* 625 June customers didn't buy in July; only 174 of them returned in August
+* Revenue is concentrated: the top 50 products (2% of the range) made 29% of July revenue
+* August recovered to £612.6K, which points to a one-month dip rather than a sustained decline
+  
+### 2. Returns
+* 2,950 cancelled invoices (7,494 lines) totalling £280K in refunds, a 3.7% return rate on gross sales
+* One order dominates: a single customer bought and cancelled 74,215 Medium Ceramic Top Storage Jars on the same day (£77K). Excluding it, the return rate is 2.7%
+* Other high-return products: Regency Cakestand 3 Tier, Fairy Cake Flannel, White Hanging Heart T-Light Holder
+  
+### 3. New vs returning customers
+* Returning customers generate 75% of revenue (£5.75M of £7.66M gross)
+* Returning customers also spend more per order: £484 vs £438 AOV (+11%)
+* Returning buyers place ~4.7 orders each in the period
+  
+### 4. Repeat purchase rate
+* 61% of customers (2,542 of 4,168) bought on 2+ separate days
+* 1,626 customers (39%) bought only once: the largest retention opportunity
+
+### 5. RFM segmentation
+
+| Segment | Customers | % Customers | % Revenue |
+|---|---:|---:|---:|
+| Champions | 474 | 11.4% | 55.7% |
+| Loyal Customers | 557 | 13.4% | 16.6% |
+| New Customers | 933 | 22.4% | 8.0% |
+| Big Spenders at Risk | 89 | 2.1% | 2.9% |
+| Lost | 618 | 14.8% | 2.1% |
+
+* **25% of customers (Champions + Loyal) drive 72% of revenue**
+* Lost and About to Sleep make up 22.7% of customers but only 4.1% of revenue
+* 17 "Cannot Lose Them" customers are high-frequency, high-spend buyers who have gone quiet: the priority win-back target
+  
 ## Dashboard Overview [link](https://public.tableau.com/app/profile/ajo.jeen5964/viz/RetailAnalysisRFM/Overview?publish=yes)
 <img src="https://github.com/ajoalenjeen/RFM-CUSTOMER-SEGMENTATION/blob/36c3c0ef3d1cfaa57b55908ce5445c2c5a8dcab1/Dashboard/Screenshot%202026-03-24%20034235.png?raw=true" width="800">
 
-## Insights
-* Revenue concentration — 474 Champions (11.3%) drive 55.7% of revenue (£4.27M). Losing even a few is costly.
-* One-time buyer problem — 1,450 customers (34.6%) never returned. Returning customers average £2,578 each.
-* Q4 dependency — Sep–Nov generates 40.6% of annual revenue. Monthly average nearly doubles (£548K → £999K).
-* Long-tail catalog — Bottom 50% of products contribute only 3.9% of revenue.
-* High-value churn risk — 161 At Risk/Cannot Lose customers hold £377K in historical revenue and are slipping away.
 
 ## Recommendations
-* VIP retention for Champions — Loyalty rewards, early access, dedicated support. Losing 10% = ~£427K gone.
-* First-purchase follow-up sequence — Converting just 10% of one-timers into repeats could add ~£374K.
-* Win-back campaigns for at-risk customers — Personalised offers to 161 high-value churning buyers.
-* Rationalise the product catalog — Discontinue or bundle low-performing products eating operational costs.
-* mp up for Q4 by August — Stock, staff, and marketing should scale ahead of the Sep–Nov surge.
+* Protect the top 25%: loyalty perks and priority service for Champions and Loyal customers
+* Convert first-time buyers: post-purchase follow-ups and second-order incentives for the 1,626 one-time buyers
+* Win back high-value lapsed customers: targeted campaigns for Big Spenders at Risk and At Risk segments
+* Track return rate per product, not raw return counts, and flag products above a set threshold
+* Add bulk-order controls: a single 74K-unit order and cancellation shows the need for large-order validation
 
 
 ## 📈 Tools Used
