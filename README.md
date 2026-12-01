@@ -81,6 +81,8 @@ This project analyzes a real-world UK-based e-commerce dataset of 541,909 transa
 | Lost                 | R = 1, F ≤ 2, M ≤ 2              |
 | Others               | Everything else                   |
 
+## Dashboard Overview [link](https://public.tableau.com/app/profile/ajo.jeen5964/viz/RetailAnalysisRFM/Overview?publish=yes)
+<img src="https://github.com/ajoalenjeen/RFM-CUSTOMER-SEGMENTATION/blob/36c3c0ef3d1cfaa57b55908ce5445c2c5a8dcab1/Dashboard/Screenshot%202026-03-24%20034235.png?raw=true" width="800">
 
 ## Key Findings
 ### 1. June → July revenue dip
@@ -116,9 +118,6 @@ This project analyzes a real-world UK-based e-commerce dataset of 541,909 transa
 * **25% of customers (Champions + Loyal) drive 72% of revenue**
 * Lost and About to Sleep make up 22.7% of customers but only 4.1% of revenue
 * 17 "Cannot Lose Them" customers are high-frequency, high-spend buyers who have gone quiet: the priority win-back target
-  
-## Dashboard Overview [link](https://public.tableau.com/app/profile/ajo.jeen5964/viz/RetailAnalysisRFM/Overview?publish=yes)
-<img src="https://github.com/ajoalenjeen/RFM-CUSTOMER-SEGMENTATION/blob/36c3c0ef3d1cfaa57b55908ce5445c2c5a8dcab1/Dashboard/Screenshot%202026-03-24%20034235.png?raw=true" width="800">
 
 
 ## Recommendations
