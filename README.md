@@ -45,6 +45,25 @@ To segment customers for targeted marketing by identifying:
 * Top countries by order count
 * Cancellation volume and patterns
 
+## Key Findings
+1. June → July revenue dip
+Net revenue fell 9.4% (£640.6K → £580.2K)
+Orders fell 5.0% (1,390 → 1,321) and customers 4.4% (990 → 946)
+Average order value fell 4.7% (£470 → £448): fewer orders and smaller baskets
+625 June customers didn't buy in July; only 174 of them returned in August
+Revenue is concentrated: the top 50 products (2% of the range) made 29% of July revenue
+August recovered to £612.6K, which points to a one-month dip rather than a sustained decline
+2. Returns
+2,950 cancelled invoices (7,494 lines) totalling £280K in refunds, a 3.7% return rate on gross sales
+One order dominates: a single customer bought and cancelled 74,215 Medium Ceramic Top Storage Jars on the same day (£77K). Excluding it, the return rate is 2.7%
+Other high-return products: Regency Cakestand 3 Tier, Fairy Cake Flannel, White Hanging Heart T-Light Holder
+3. New vs returning customers
+Returning customers generate 75% of revenue (£5.75M of £7.66M gross)
+Returning customers also spend more per order: £484 vs £438 AOV (+11%)
+Returning buyers place ~4.7 orders each in the period
+4. Repeat purchase rate
+61% of customers (2,542 of 4,168) bought on 2+ separate days
+1,626 customers (39%) bought only once: the largest retention opportunity
 
 ### 3. RFM Segmentation
 
