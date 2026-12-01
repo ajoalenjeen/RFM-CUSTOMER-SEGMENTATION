@@ -3,7 +3,7 @@
 ## Project Overview
 This project analyzes a real-world UK-based e-commerce dataset of 541,909 transactions using SQL to uncover revenue trends, customer retention patterns, and purchasing behavior. Data was imported into PostgreSQL, cleaned through a multi-step pipeline, and segmented using RFM (Recency, Frequency, Monetary) analysis across four business scenarios plus RFM segmentation. Results are visualized through an interactive Tableau Public dashboard.
 
-## 📊 Business Objective
+## Business Objective
 * How did revenue perform across 2011, and which products drive it?
 * Why did revenue drop from June to July 2011, and was it broad or product-specific?
 * Which products drive returns, and how big is the refund problem?
@@ -11,7 +11,7 @@ This project analyzes a real-world UK-based e-commerce dataset of 541,909 transa
 * What share of customers come back to buy again?
 * Which customer segments drive revenue, and who should retention efforts target?
 
-## 🧱 Dataset Summary
+## Dataset Summary
 **Source**: UCI Machine Learning Repository E-Commerce UK Dataset
 
 **Link** : https://archive.ics.uci.edu/dataset/352/online+retail
@@ -20,7 +20,7 @@ This project analyzes a real-world UK-based e-commerce dataset of 541,909 transa
 
 **Fields** : InvoiceNo, Product Description, Quantity, UnitPrice, CustomerID, Country, InvoiceDate
 
-## 🔧 Process Summary
+## Process Summary
 ### 1. Data Cleaning
 * Filtered to Jan–Nov 2011 (removed Dec 2010 and the incomplete Dec 2011)
 * Removed duplicate records using ROW_NUMBER() with composite key 
@@ -128,13 +128,13 @@ This project analyzes a real-world UK-based e-commerce dataset of 541,909 transa
 * Add bulk-order controls: a single 74K-unit order and cancellation shows the need for large-order validation
 
 
-## 📈 Tools Used
+## Tools Used
  * PostgreSQL (pgAdmin 4)
  * CSV Import & Table Creation
  * SQL Views & Case Logic
  * Exported final table for Tableau dashboard
 
-## 🧠 SQL - Key Skills Demonstrated
+## SQL - Key Skills Demonstrated
  * Data Cleaning (NULLs, Duplicates, Returns)
  * Exploratory Data Anlysis
  * Customer Segmentation via RFM
